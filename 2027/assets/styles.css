@@ -312,6 +312,8 @@ ul, ol { padding: 0; list-style: none; }
 
 /* SECTION 07 */
 .sec--message { background: linear-gradient(180deg, var(--c-ivory), #FBF7F0); }
+@media (max-width: 767px) { .split { grid-template-columns: minmax(0, 1fr); } .split .h2--nowrap { font-size: min(25px, 6.2vw); } }
+.split__sign { text-align: right; font-family: var(--f-serif); font-weight: 600; color: var(--c-main); letter-spacing: .2em; }
 
 /* SECTION 08 */
 .sec--apply { background: var(--c-pink); text-align: center; padding-bottom: 44px; }
