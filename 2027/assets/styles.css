@@ -338,3 +338,8 @@ ul, ol { padding: 0; list-style: none; }
 .site-footer { background: var(--c-ivory); border-top: 1px solid var(--c-line); text-align: center; padding: 18px 16px 22px; font-family: var(--f-serif); font-weight: 600; font-size: 15px; letter-spacing: .08em; }
 
 @media (prefers-reduced-motion: reduce) { .cta { transition: none; } .cta:hover { transform: none; } }
+
+/* 早期申込価格の終了後（2026-12-17 0:00 JST〜。index.html の head 内 script が付けるクラス） */
+.is-after-early .price-row--early, .is-after-early .price-row__from { display: none; }
+.is-after-early .price-card__rows { grid-template-columns: 1fr; }
+.is-after-early .price-row--regular { border: 0; justify-content: center; }
