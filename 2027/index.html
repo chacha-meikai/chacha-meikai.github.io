@@ -7,6 +7,16 @@
 <meta name="description" content="数秘術×タロットで視る、あなただけの12ヶ月運勢。占い処 茶々の命解術による2027年 年間運勢鑑定。">
 <link rel="preload" href="assets/fonts/NotoSerifJP-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<script>
+/* 早期申込価格の自動切り替え：日本時間 2026-12-17 0:00 以降は早期価格の行を隠す。
+   確認用：URLの末尾に ?preview=after（切替後）／ ?preview=before（切替前） */
+(function () {
+  var END = Date.parse('2026-12-17T00:00:00+09:00');
+  var q = (location.search.match(/[?&]preview=(after|before)\b/) || [])[1];
+  var after = q ? q === 'after' : Date.now() >= END;
+  if (after) document.documentElement.classList.add('is-after-early');
+})();
+</script>
 </head>
 <body>
 
@@ -45,7 +55,7 @@
         <p class="hero__sub">数秘術×タロットで視る、<br>あなただけの12ヶ月運勢</p>
       </div>
 
-      <!-- 価格：早期申込期間の終了後は、早期の行を削除するか文言を変更してください -->
+      <!-- 価格：早期の行は 2026-12-17 0:00（日本時間）に自動で非表示（head内のscript）。落ち着いたら早期の行と script を削除して構いません -->
       <div class="price-card" id="price">
         <div class="price-card__rows">
           <div class="price-row price-row--early">
@@ -53,7 +63,7 @@
             <p class="amount"><span class="amount__number">3,980</span><span class="amount__unit">円</span><span class="amount__tax">（税込）</span></p>
           </div>
           <div class="price-row price-row--regular">
-            <p class="price-row__label"><span>通常価格</span><span>12月17日以降</span></p>
+            <p class="price-row__label"><span>通常価格</span><span class="price-row__from">12月17日以降</span></p>
             <p class="amount"><span class="amount__number">4,980</span><span class="amount__unit">円</span><span class="amount__tax">（税込）</span></p>
           </div>
         </div>
