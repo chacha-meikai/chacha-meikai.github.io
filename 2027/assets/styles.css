@@ -155,6 +155,8 @@ ul, ol { padding: 0; list-style: none; }
   .hero__knot img { width: 6.6cqw; mix-blend-mode: screen; }
   .hero__catch { margin-top: 0; font-size: 5.1cqw; letter-spacing: 0; }
   .hero__sub { margin-top: .6cqw; font-size: 4cqw; letter-spacing: .06em; line-height: 1.32; }
+  /* 鑑定書の画像に重なる行を読みやすくする縁取り（袋文字）。影を16方向×2重に重ねて作っています */
+  .hero__sub { font-weight: 600; text-shadow: 1.20px 0.00px 0 #5F1A25, 1.11px 0.46px 0 #5F1A25, 0.85px 0.85px 0 #5F1A25, 0.46px 1.11px 0 #5F1A25, 0.00px 1.20px 0 #5F1A25, -0.46px 1.11px 0 #5F1A25, -0.85px 0.85px 0 #5F1A25, -1.11px 0.46px 0 #5F1A25, -1.20px 0.00px 0 #5F1A25, -1.11px -0.46px 0 #5F1A25, -0.85px -0.85px 0 #5F1A25, -0.46px -1.11px 0 #5F1A25, -0.00px -1.20px 0 #5F1A25, 0.46px -1.11px 0 #5F1A25, 0.85px -0.85px 0 #5F1A25, 1.11px -0.46px 0 #5F1A25, 2.20px 0.00px 0 #5F1A25, 2.03px 0.84px 0 #5F1A25, 1.56px 1.56px 0 #5F1A25, 0.84px 2.03px 0 #5F1A25, 0.00px 2.20px 0 #5F1A25, -0.84px 2.03px 0 #5F1A25, -1.56px 1.56px 0 #5F1A25, -2.03px 0.84px 0 #5F1A25, -2.20px 0.00px 0 #5F1A25, -2.03px -0.84px 0 #5F1A25, -1.56px -1.56px 0 #5F1A25, -0.84px -2.03px 0 #5F1A25, -0.00px -2.20px 0 #5F1A25, 0.84px -2.03px 0 #5F1A25, 1.56px -1.56px 0 #5F1A25, 2.03px -0.84px 0 #5F1A25, 0 0 8px rgba(60, 0, 0, .55); }
 
   .hero { background: var(--c-ivory); }
   .hero__stage { grid-template: auto auto / minmax(0, 1fr); background: var(--c-ivory); }
