@@ -8,12 +8,16 @@
 <link rel="preload" href="assets/fonts/NotoSerifJP-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script>
-/* 早期申込価格の自動切り替え：日本時間 2026-12-17 0:00 以降は早期価格の行を隠す。
+/* 早期申込価格（20名様限定）の表示切り替え：
+   日本時間 2026-12-17 0:00 以降、または EARLY_SOLD_OUT を true にすると、
+   早期価格の行・限定枠の表示を隠して通常価格だけにする。
+   ※20名に達したら STORES の在庫・価格の変更と一緒に、下の false を true に書き換える。
    確認用：URLの末尾に ?preview=after（切替後）／ ?preview=before（切替前） */
 (function () {
+  var EARLY_SOLD_OUT = false;
   var END = Date.parse('2026-12-17T00:00:00+09:00');
   var q = (location.search.match(/[?&]preview=(after|before)\b/) || [])[1];
-  var after = q ? q === 'after' : Date.now() >= END;
+  var after = q ? q === 'after' : (EARLY_SOLD_OUT || Date.now() >= END);
   if (after) document.documentElement.classList.add('is-after-early');
 })();
 </script>
@@ -57,6 +61,7 @@
 
       <!-- 価格：早期の行は 2026-12-17 0:00（日本時間）に自動で非表示（head内のscript）。落ち着いたら早期の行と script を削除して構いません -->
       <div class="price-card" id="price">
+        <p class="price-card__limit">早期申込価格 <strong>20</strong>名様限定</p>
         <div class="price-card__rows">
           <div class="price-row price-row--early">
             <p class="price-row__label"><span>早期申込価格</span><span>12月16日まで</span></p>
@@ -206,6 +211,11 @@
     <img class="deco deco--cta-r" src="assets/images/plum-cta-r.jpg" width="130" height="90" alt="">
     <div class="sec__inner apply">
       <h2 class="apply__title"><span class="nb">年間運勢鑑定の</span><span class="nb">お申し込みはこちら</span><span class="nb">（STORES）</span></h2>
+      <div class="limit-note">
+        <p class="limit-note__title">早期申込価格は<strong>20</strong>名様限定です</p>
+        <p class="limit-note__text">お一人おひとりの生年月日とカードに丁寧に向き合う時間を確保するため、<br class="pc">早期申込価格でのご案内は20名様までとさせていただきます。</p>
+        <p class="limit-note__deadline">早期受付は<span class="nb">12月16日 23:59まで。</span><br>定員に達し次第、<span class="nb">早期申込価格での受付を終了いたします。</span></p>
+      </div>
       <a class="cta cta--red" data-cta href="https://chacha-meikai.stores.jp/items/6b101b53141533e5d0feb30d">2027年の年間運勢を申し込む</a>
       <ul class="notes">
         <li>18歳以上を対象としたオンライン鑑定です。</li>
