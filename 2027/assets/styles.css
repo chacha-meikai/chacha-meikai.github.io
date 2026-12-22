@@ -99,7 +99,7 @@ ul, ol { padding: 0; list-style: none; }
   margin: 0 auto; width: 78%; transform: translateX(-1.1%);
   background: #FFFCF6; border-radius: 2.4cqw 2.4cqw 0 0;
   box-shadow: 0 -2px 18px rgba(60, 10, 10, .18);
-  padding: .9cqw 3cqw 1.3cqw; color: var(--c-text); font-family: var(--f-serif);
+  padding: 1.9cqw 3cqw 1.6cqw; color: var(--c-text); font-family: var(--f-serif);
 }
 /* 限定枠（PC：カード上辺にまたがるタブ／スマホ：カード内の先頭行） */
 .price-card__limit {
@@ -119,12 +119,7 @@ ul, ol { padding: 0; list-style: none; }
 .amount__unit { font-size: 1.9cqw; font-weight: 600; margin-left: .1em; }
 .amount__tax { font-size: 1.35cqw; font-weight: 600; margin-left: .4em; }
 .price-row--early .amount { color: var(--c-main); }
-.price-card__start {
-  display: flex; align-items: center; justify-content: center; gap: .2em;
-  margin: .6cqw auto .8cqw; font-size: 1.55cqw; font-weight: 600; letter-spacing: .04em;
-  border-top: 1px solid var(--c-line); padding-top: .6cqw; width: 92%; white-space: nowrap;
-}
-.price-card__start::before, .price-card__start::after { content: ''; width: 5cqw; height: 1px; background: var(--c-gold); margin: 0 1.6cqw; box-shadow: 0 0 0 0 transparent; }
+.price-card__rows + .cta { margin-top: 2.6cqw; }
 
 /* CTA */
 .cta {
@@ -184,8 +179,7 @@ ul, ol { padding: 0; list-style: none; }
   .amount__unit { font-size: 5.2cqw; }
   .amount__tax { font-size: 3.3cqw; margin-left: .2em; }
   .price-row--regular .price-row__label { padding-left: 0; padding-right: 0; }
-  .price-card__start { font-size: 3.6cqw; margin: 0 auto 3.6cqw; padding-top: 2.6cqw; width: 100%; }
-  .price-card__start::before, .price-card__start::after { width: 4cqw; margin: 0 1.6cqw; }
+  .price-card__rows + .cta { margin-top: 3.6cqw; }
   .cta--gold { width: 100%; font-size: max(16px, 4.6cqw); min-height: 15cqw; padding: .5em 2.2em .5em 1.2em; white-space: nowrap; }
   .cta--gold::after { right: 1.1em; }
 }
