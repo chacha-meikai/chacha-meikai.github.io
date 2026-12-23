@@ -6,19 +6,30 @@
 <title>命解術｜2027年 年間運勢鑑定｜占い処 茶々</title>
 <meta name="description" content="数秘術×タロットで視る、あなただけの12ヶ月運勢。占い処 茶々の命解術による2027年 年間運勢鑑定。">
 <link rel="preload" href="assets/fonts/NotoSerifJP-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=20261224">
 <script>
-/* 早期申込価格（20名様限定）の表示切り替え：
-   日本時間 2026-12-17 0:00 以降、または EARLY_SOLD_OUT を true にすると、
-   早期価格の行・限定枠の表示を隠して通常価格だけにする。
-   ※20名に達したら STORES の在庫・価格の変更と一緒に、下の false を true に書き換える。
-   確認用：URLの末尾に ?preview=after（切替後）／ ?preview=before（切替前） */
+/* クリスマス特別企画の表示切り替え（日本時間）
+   START 〜 END の間だけ特別価格を表示し、それ以外は通常価格だけの表示になる。
+   途中で終了するときは CAMPAIGN_STOP の false を true に書き換える（STORES の価格と一緒に）。
+   確認用：URLの末尾に ?preview=campaign（期間中）／ ?preview=normal（期間外） */
 (function () {
-  var EARLY_SOLD_OUT = false;
-  var END = Date.parse('2026-12-17T00:00:00+09:00');
-  var q = (location.search.match(/[?&]preview=(after|before)\b/) || [])[1];
-  var after = q ? q === 'after' : (EARLY_SOLD_OUT || Date.now() >= END);
-  if (after) document.documentElement.classList.add('is-after-early');
+  var CAMPAIGN_STOP = false;
+  var START = Date.parse('2026-12-24T20:00:00+09:00');
+  var END = Date.parse('2026-12-28T00:00:00+09:00');
+  var q = (location.search.match(/[?&]preview=(campaign|normal)\b/) || [])[1];
+  var timer;
+  function apply() {
+    var now = Date.now();
+    var on = q ? q === 'campaign' : (!CAMPAIGN_STOP && now >= START && now < END);
+    document.documentElement.classList.toggle('is-campaign', on);
+    /* ページを開いたままでも、開始・終了の時刻に切り替える */
+    clearTimeout(timer);
+    var next = now < START ? START : now < END ? END : 0;
+    if (next) timer = setTimeout(apply, Math.min(next - now, 3600000));
+  }
+  apply();
+  document.addEventListener('visibilitychange', apply);
+  window.addEventListener('pageshow', apply);
 })();
 </script>
 </head>
@@ -59,19 +70,20 @@
         <p class="hero__sub">数秘術×タロットで視る、<br>あなただけの12ヶ月運勢</p>
       </div>
 
-      <!-- 価格：早期の行は 2026-12-17 0:00（日本時間）に自動で非表示（head内のscript）。落ち着いたら早期の行と script を削除して構いません -->
+      <!-- 価格：.campaign-only の要素は特別企画の期間中だけ表示（head内のscriptで自動切り替え） -->
       <div class="price-card" id="price">
-        <p class="price-card__limit">早期申込価格 <strong>20</strong>名様限定</p>
+        <p class="price-card__limit campaign-only">クリスマス特別企画</p>
         <div class="price-card__rows">
-          <div class="price-row price-row--early">
-            <p class="price-row__label"><span>早期申込価格</span><span>12月16日まで</span></p>
-            <p class="amount"><span class="amount__number">3,980</span><span class="amount__unit">円</span><span class="amount__tax">（税込）</span></p>
-          </div>
           <div class="price-row price-row--regular">
-            <p class="price-row__label"><span>通常価格</span><span class="price-row__from">12月17日以降</span></p>
+            <p class="price-row__label"><span>通常価格</span></p>
             <p class="amount"><span class="amount__number">4,980</span><span class="amount__unit">円</span><span class="amount__tax">（税込）</span></p>
           </div>
+          <div class="price-row price-row--special campaign-only">
+            <p class="price-row__label"><span>特別価格</span></p>
+            <p class="amount"><span class="amount__number">3,980</span><span class="amount__unit">円</span><span class="amount__tax">（税込）</span></p>
+          </div>
         </div>
+        <p class="price-card__until campaign-only"><time datetime="2026-12-27T23:59+09:00">12月27日（日）23:59まで</time></p>
         <a class="cta cta--gold" data-cta href="https://chacha-meikai.stores.jp/items/6b101b53141533e5d0feb30d">2027年の年間運勢を申し込む</a>
       </div>
     </div>
@@ -210,11 +222,6 @@
     <img class="deco deco--cta-r" src="assets/images/plum-cta-r.jpg" width="130" height="90" alt="">
     <div class="sec__inner apply">
       <h2 class="apply__title"><span class="nb">年間運勢鑑定の</span><span class="nb">お申し込みはこちら</span><span class="nb">（STORES）</span></h2>
-      <div class="limit-note">
-        <p class="limit-note__title">早期申込価格は<strong>20</strong>名様限定です</p>
-        <p class="limit-note__text">お一人おひとりに丁寧に向き合う時間を確保するため、<br class="pc">早期申込価格でのご案内は<span class="nb">20名様</span>までとさせていただきます。</p>
-        <p class="limit-note__deadline">早期受付は<span class="nb">12月16日 23:59まで。</span><br>定員に達し次第、<span class="nb">早期申込価格での受付を終了いたします。</span></p>
-      </div>
       <a class="cta cta--red" data-cta href="https://chacha-meikai.stores.jp/items/6b101b53141533e5d0feb30d">2027年の年間運勢を申し込む</a>
       <ul class="notes">
         <li>18歳以上を対象としたオンライン鑑定です。</li>
