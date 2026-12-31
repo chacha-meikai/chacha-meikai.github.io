@@ -7,6 +7,47 @@
   <meta name="description" content="数秘術とタロットを掛け合わせた独自占術「命解術」。望む未来へ向かうために、あなたが今進むべき道を読み解きます。初めての方限定の無料鑑定を、全6〜8ページの個別PDF鑑定書でお届けします。">
   <link rel="preload" href="assets/fonts/NotoSerifJP-variable.woff2?v=4" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=4">
+  <!-- アクセス解析（GA4）：公開URLで開いたときだけ動作。URLに付いた情報は、流入元の判別用（utm_*）以外を送らない -->
+  <script>
+  (function () {
+    if (location.hostname !== 'chacha-meikai.github.io') return;
+    var ID = 'G-Q4H9PNYJHQ';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+
+    // utm_* 以外のURLパラメータと # 以降は、計測が始まる前にアドレス欄から消す（GA4に送らないため）
+    var from = new URLSearchParams(location.search), keep = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'].forEach(function (k) {
+      if (from.has(k)) keep.set(k, from.get(k));
+    });
+    var q = keep.toString();
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : ''));
+
+    // 前のページのURLも、? と # 以降を除いてから計測に渡す
+    var ref = document.referrer.split(/[?#]/)[0];
+    Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return ref; } });
+
+    // 広告用の保存・連携は使わない
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+
+    // LINEボタンのクリック（位置は各ボタンの data-cta-position）
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-cta-position]');
+      if (a) gtag('event', 'line_cta_click', { cta_position: a.getAttribute('data-cta-position') });
+    });
+  })();
+  </script>
 </head>
 <body>
   <main>
@@ -36,7 +77,7 @@
           <p class="seal"><svg class="seal__frame" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M100 4c14 0 20 9 34 10 20 1 34 6 38 22 2 11 10 14 17 22 9 11 9 33 0 44-7 8-15 11-17 22-4 16-18 21-38 22-14 1-20 10-34 10s-20-9-34-10c-20-1-34-6-38-22-2-11-10-14-17-22-9-11-9-33 0-44 7-8 15-11 17-22 4-16 18-21 38-22 14-1 20-10 34-10Z"/><path class="seal__in" transform="translate(6 4.8) scale(.94)" d="M100 4c14 0 20 9 34 10 20 1 34 6 38 22 2 11 10 14 17 22 9 11 9 33 0 44-7 8-15 11-17 22-4 16-18 21-38 22-14 1-20 10-34 10s-20-9-34-10c-20-1-34-6-38-22-2-11-10-14-17-22-9-11-9-33 0-44 7-8 15-11 17-22 4-16 18-21 38-22 14-1 20-10 34-10Z"/></svg><span class="seal__s">初回限定</span><span class="seal__l">無料鑑定</span></p>
         </div>
         <div class="hero__cta">
-        <a class="cta cta--hero" data-cta="line-hero" href="https://lin.ee/8Zf9Tr6m">
+        <a class="cta cta--hero" data-cta="line-hero" data-cta-position="hero" href="https://lin.ee/8Zf9Tr6m">
           <span class="cta__badge" aria-hidden="true">LINE</span><span class="cta__label">LINEで初回無料鑑定を<wbr>申し込む</span><span class="cta__arrow" aria-hidden="true"></span>
         </a>
         </div>
@@ -82,7 +123,7 @@
       </ul>
         <p class="fine">※感想は個人の受け止め方であり、鑑定の結果や効果を保証するものではありません。</p>
         <div class="cta-wrap">
-        <a class="cta cta--mid" data-cta="line-mid" href="https://lin.ee/8Zf9Tr6m">
+        <a class="cta cta--mid" data-cta="line-mid" data-cta-position="mid" href="https://lin.ee/8Zf9Tr6m">
           <span class="cta__badge" aria-hidden="true">LINE</span><span class="cta__label">LINEで初回無料鑑定を<wbr>申し込む</span><span class="cta__arrow" aria-hidden="true"></span>
         </a>
         </div>
@@ -208,7 +249,7 @@
       <div class="wrap">
         <h2 class="apply__title">本当に望む未来へ、<wbr>最初の一歩を。</h2>
         <p class="apply__lead">その覚悟ができたなら、<wbr>うちにお任せくださいな。</p>
-        <a class="cta cta--final" data-cta="line-final" href="https://lin.ee/8Zf9Tr6m">
+        <a class="cta cta--final" data-cta="line-final" data-cta-position="final" href="https://lin.ee/8Zf9Tr6m">
           <span class="cta__badge" aria-hidden="true">LINE</span><span class="cta__label">LINEで初回無料鑑定を<wbr>申し込む</span><span class="cta__arrow" aria-hidden="true"></span>
         </a>
         <p class="apply__who">初めて茶々の鑑定を<wbr>お受けになる方限定</p>
